@@ -164,11 +164,17 @@ if uploaded_file is not None:
 
                 st.session_state["ai_insights"] = insights
 
-            except Exception:
+            
+            except Exception as e:
                 st.error(
-                    "AI request failed. Check your Gemini "
-                    "quota, API settings, and application logs."
+                    "AI request failed. "
+                    "Check Streamlit application logs."
                 )
+                import logging
+                logging.exception(
+                    "Gemini API request failed"
+                )
+
 
         if "ai_insights" in st.session_state:
             st.success("AI report generated successfully!")
