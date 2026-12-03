@@ -54,10 +54,10 @@ response = client.models.generate_content(
 )
 
 
-    if not response.text:
-        raise ValueError(
-            "Gemini returned an empty response."
-        )
+if not response.text:
+    raise ValueError(
+        "Gemini returned an empty response."
+    )
 
     return response.text
 
