@@ -164,7 +164,7 @@ if uploaded_file is not None:
 
                 st.session_state["ai_insights"] = insights
 
-            
+           
             except Exception as e:
                 st.error(
                     "AI request failed. "
@@ -174,6 +174,7 @@ if uploaded_file is not None:
                 logging.exception(
                     "Gemini API request failed"
                 )
+
 
 
         if "ai_insights" in st.session_state:
