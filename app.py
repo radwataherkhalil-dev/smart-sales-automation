@@ -48,18 +48,19 @@ def generate_ai_insights(report):
     )
 
     
-response = client.models.generate_content(
-    model="gemini-3.5-flash-lite",
-    contents=prompt
-)
 
-
-if not response.text:
-    raise ValueError(
-        "Gemini returned an empty response."
+    response = client.models.generate_content(
+        model="gemini-3.5-flash-lite",
+        contents=prompt
     )
 
+    if not response.text:
+        raise ValueError(
+            "Gemini returned an empty response."
+        )
+
     return response.text
+
 
 
 st.set_page_config(
