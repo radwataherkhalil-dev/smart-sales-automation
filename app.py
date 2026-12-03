@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+from google import genai
 from io import BytesIO
 
 st.set_page_config(
