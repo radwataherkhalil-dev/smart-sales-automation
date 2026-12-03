@@ -47,12 +47,12 @@ def generate_ai_insights(report):
         api_key=st.secrets["GEMINI_API_KEY"]
     )
 
-    # Generate AI response
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-,
-        contents=prompt
-    )
+    
+response = client.models.generate_content(
+    model="gemini-3.5-flash-lite",
+    contents=prompt
+)
+
 
     if not response.text:
         raise ValueError(
