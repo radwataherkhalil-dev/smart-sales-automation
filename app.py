@@ -137,6 +137,46 @@ if uploaded_file is not None:
         st.subheader("Sales Report")
         st.dataframe(report, use_container_width=True)
 
+        
+        # AI Sales Insights
+        st.subheader("AI Sales Insights")
+
+        # Identify the current report
+        report_id = report.to_csv(index=False)
+
+        if st.session_state.get("report_id") != report_id:
+            st.session_state["report_id"] = report_id
+            st.session_state.pop("ai_insights", None)
+            st.session_state["ai_attempted"] = False
+
+        if st.button(
+            "Generate AI Insights",
+            disabled=st.session_state["ai_attempted"]
+        ):
+            st.session_state["ai_attempted"] = True
+
+            try:
+                with st.spinner("Generating AI insights..."):
+                    insights = generate_ai_insights(report)
+
+                if not insights:
+                    raise ValueError("Empty AI response")
+
+                st.session_state["ai_insights"] = insights
+
+            except Exception:
+                st.error(
+                    "AI request failed. Check your Gemini "
+                    "quota, API settings, and application logs."
+                )
+
+        if "ai_insights" in st.session_state:
+            st.success("AI report generated successfully!")
+            st.write(st.session_state["ai_insights"])
+
+
+        
+
         output = BytesIO()
         with pd.ExcelWriter(output, engine="openpyxl") as writer:
             report.to_excel(
