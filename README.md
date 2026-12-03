@@ -25,7 +25,6 @@ The uploaded file must contain:
 4. Download the generated Excel report.
 
 ## Live Demo
-Add your Streamlit application URL here.
-
+https://smart-sales-automation-8jnczs7zvjk3daaejdpjut.streamlit.app/
 ## Project Status
 Functional prototype tested with sample sales data. Further testing is required before use with real business data.
